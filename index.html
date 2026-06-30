@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ไขรหัสวิทย์คอม 50 ด่าน! 🕵️‍♂️✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Mali:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --pink: #FF6296;
+            --white: #FFFFFF;
+            --bg-color: #F4F7FB;
+            --card-bg: #FFFFFF;
+            --primary: #4361EE;
+            --secondary: #4CC9F0;
+            --success: #2DC653;
+            --error: #EF233C;
+            --warning: #F59E0B;
+            --text-main: #2B2D42;
+            --text-muted: #8D99AE;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 100% 100%, rgba(76, 201, 240, 0.1) 0, transparent 50%), 
+                radial-gradient(circle at 0% 0%, rgba(255, 98, 150, 0.1) 0, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            touch-action: manipulation;
+        }
+
+        .app-container {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border: 2px solid rgba(255,255,255,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* --- Top Dashboard --- */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: #EDF2F7;
+            padding: 12px 25px;
+            border-radius: 16px;
+        }
+
+        .badges-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .level-badge {
+            font-family: 'Mali', cursive;
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .score-badge {
+            font-family: 'Mali', cursive;
+            color: var(--warning);
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .lives-badge {
+            font-family: 'Mali', cursive;
+            background: #FFE5E5;
+            color: var(--error);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: 2px solid var(--error);
+        }
+
+        .btn-reset {
+            font-family: 'Sarabun', sans-serif;
+            background: var(--text-muted);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+        .btn-reset:hover { background: #6c757d; transform: scale(1.03); }
+
+        /* --- Header Section --- */
+        .header { text-align: center; }
+        .header h1 {
+            font-family: 'Mali', cursive;
+            color: var(--primary);
+            font-size: clamp(24px, 4vw, 34px);
+            margin-bottom: 5px;
+        }
+
+        .hint-box {
+            background: #FEF3C7;
+            border: 2px solid #F59E0B;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #B45309;
+            margin: 5px 0;
+            display: inline-block;
+            text-align: center;
+        }
+
+        /* --- Main Layout --- */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        /* --- Left Side: สมุดรหัสลับ --- */
+        .legend-panel {
+            background: #F8F9FA;
+            border-radius: 20px;
+            padding: 20px;
+            border: 2px dashed #DDE2E5;
+        }
+
+        .panel-title {
+            font-family: 'Mali', cursive;
+            font-size: 18px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+            gap: 10px;
+        }
+
+        .legend-item {
+            background: white;
+            padding: 6px 8px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .letter-label {
+            font-family: 'Mali', cursive;
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--primary);
+        }
+
+        /* --- Blocks Render --- */
+        .blocks-container {
+            display: flex;
+            border: 2px solid #E2E8F0;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #E2E8F0;
+            gap: 1px;
+        }
+
+        .block { width: 10px; height: 10px; }
+        .block.pink { background-color: var(--pink); }
+        .block.white { background-color: var(--white); }
+
+        /* --- Right Side: แผงควบคุมเกม --- */
+        .game-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .puzzle-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .puzzle-card {
+            background: white;
+            border-radius: 14px;
+            padding: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .puzzle-card:focus-within {
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .puzzle-card .blocks-container {
+            transform: scale(1.2);
+            margin: 5px 10px;
+        }
+
+        .puzzle-input {
+            width: 45px;
+            height: 45px;
+            font-family: 'Mali', cursive;
+            font-size: 24px;
+            text-align: center;
+            border: 2px solid #CBD5E1;
+            border-radius: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            outline: none;
+            color: var(--text-main);
+            background: #F8FAFC;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .puzzle-input.correct {
+            background-color: #E6F8EB !important;
+            border-color: var(--success) !important;
+            color: var(--success);
+            cursor: default;
+        }
+
+        .puzzle-input.wrong {
+            background-color: #FEF0F2 !important;
+            border-color: var(--error) !important;
+            color: var(--error);
+        }
+
+        /* สีตอนโดนแช่แข็งจากการกดมั่ว */
+        .puzzle-input:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* --- Result Area --- */
+        .result-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            border: 3px dashed #CBD5E1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .final-word-display {
+            font-family: 'Mali', cursive;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 6px;
+            color: var(--secondary);
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap; 
+        }
+
+        .final-word-display.win { color: var(--success); }
+
+        /* --- Next Level Overlay --- */
+        .next-btn-container {
+            margin-top: 10px;
+            display: none;
+        }
+        .btn-next {
+            font-family: 'Sarabun', sans-serif;
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(45, 198, 83, 0.4);
+            animation: pop 1s infinite alternate;
+        }
+
+        /* Animations */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .anim-shake { animation: shake 0.4s ease-in-out; }
+        .anim-pop { animation: pop 0.4s ease-in-out; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-content { grid-template-columns: 1fr; }
+            .legend-panel { max-height: 250px; overflow-y: auto; }
+        }
+        @media (max-width: 600px) {
+            .app-container { padding: 15px; }
+            .legend-grid { grid-template-columns: repeat(3, 1fr); }
+            .final-word-display { font-size: 24px; letter-spacing: 4px; height: auto; min-height: 45px;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    
+    <div class="top-bar">
+        <div class="badges-group">
+            <div class="level-badge" id="current-level-display">ด่านที่ 1/50</div>
+            <div class="score-badge" id="score-display">⭐ 0 ดาว</div>
+            <div class="lives-badge" id="lives-display">❤️❤️❤️</div>
+        </div>
+        <button class="btn-reset" onclick="confirmResetGame()">🔄 เริ่มใหม่แต่ต้น</button>
+    </div>
+    
+    <div class="header">
+        <h1>🔌 ไขรหัสวิทย์คอม 50 ด่าน! 💡</h1>
+        <div id="hint-text-display" class="hint-box">คำใบ้ความหมาย: กำลังโหลด...</div>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="legend-panel">
+            <div class="panel-title">📖 สมุดเทียบรหัสลับ (A-Z)</div>
+            <div class="legend-grid" id="legend-area"></div>
+        </div>
+
+        <div class="game-panel">
+            <div class="puzzle-grid" id="puzzle-area"></div>
+
+            <div class="result-panel">
+                <div class="final-word-display" id="final-word">_ _ _ _ _</div>
+                <div class="next-btn-container" id="next-btn-area">
+                    <button class="btn-next" onclick="goToNextLevel()">ผ่านแล้ว! คลิกไปด่านถัดไป ➔</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const levelsData = [
+        { word: "DATA", hint: "ข้อมูลดิบ เช่น ตัวเลข ข้อความ หรือภาพ" },
+        { word: "CODE", hint: "คำสั่งที่เขียนขึ้นเพื่อให้คอมพิวเตอร์ทำงาน" },
+        { word: "ICON", hint: "รูปภาพขนาดเล็กบนจอที่ใช้แทนโปรแกรม" },
+        { word: "FILE", hint: "แหล่งเก็บข้อมูลในคอมพิวเตอร์ที่มีชื่อเรียก" },
+        { word: "LINK", hint: "จุดเชื่อมโยงที่กดแล้วจะเปิดไปหน้าเว็บอื่น" },
+        { word: "CHIP", hint: "ชิ้นส่วนอิเล็กทรอนิกส์ขนาดเล็กที่เป็นสมองของเครื่อง" },
+        { word: "BYTE", hint: "หน่วยวัดขนาดข้อมูลที่ประกอบด้วย 8 บิต" },
+        { word: "PORT", hint: "ช่องเสียบสายสัญญาณหลังเครื่องคอมพิวเตอร์" },
+        { word: "LOOP", hint: "การสั่งให้โปรแกรมทำงานซ้ำ ๆ จนกว่าจะเงื่อนไขครบ" },
+        { word: "RAMS", hint: "หน่วยความจำชั่วคราวของคอมพิวเตอร์ (พหูพจน์)" },
+        { word: "INPUT", hint: "การนำข้อมูลเข้าสู่คอมพิวเตอร์ เช่น การพิมพ์" },
+        { word: "LOGIC", hint: "ตรรกศาสตร์ หรือ เหตุผลในการคิดแก้ปัญหา" },
+        { word: "MOUSE", hint: "อุปกรณ์ที่ใช้นิ้วคลิกเพื่อสั่งงานบนหน้าจอ" },
+        { word: "ROBOT", hint: "หุ่นยนต์หรือเครื่องจักรกลอัตโนมัติ" },
+        { word: "CYBER", hint: "คำที่เกี่ยวกับเครือข่ายอินเทอร์เน็ตและความไฮเทค" },
+        { word: "EMAIL", hint: "จดหมายอิเล็กทรอนิกส์ที่ส่งผ่านเน็ต" },
+        { word: "CLICK", hint: "การกดปุ่มเมาส์เพื่อเลือกสิ่งต่างๆ บนจอ" },
+        { word: "ARRAY", hint: "รูปแบบการจัดเก็บข้อมูลชุดเป็นกลุ่มเรียงกัน" },
+        { word: "ADMIN", hint: "ผู้ดูแลระบบคอมพิวเตอร์และเครือข่าย" },
+        { word: "MODEM", hint: "อุปกรณ์แปลงสัญญาณเพื่อเชื่อมต่ออินเทอร์เน็ต" },
+        { word: "OUTPUT", hint: "การแสดงผลลัพธ์ข้อมูล เช่น บนหน้าจอ หรือเครื่องพิมพ์" },
+        { word: "BINARY", hint: "ระบบเลขฐานสอง (0 และ 1) ที่คอมพิวเตอร์เข้าใจ" },
+        { word: "CURSOR", hint: "ตัวชี้ตำแหน่งบนหน้าจอคอมพิวเตอร์" },
+        { word: "SCREEN", hint: "หน้าจอแสดงผลภาพและข้อความ" },
+        { word: "SERVER", hint: "คอมพิวเตอร์หลักที่ให้บริการข้อมูลแก่เครื่องอื่น" },
+        { word: "SYSTEM", hint: "ระบบการทำงานร่วมกันของฮาร์ดแวร์และซอฟต์แวร์" },
+        { word: "SEARCH", hint: "การค้นหาข้อมูลบนอินเทอร์เน็ต" },
+        { word: "MEMORY", hint: "หน่วยความจำที่ใช้บันทึกข้อมูลในเครื่อง" },
+        { word: "FOLDER", hint: "แฟ้มดิจิทัลที่ใช้รวบรวมไฟล์ให้อยู่เป็นหมวดหมู่" },
+        { word: "PIXEL", hint: "จุดสีขนาดเล็กที่สุดที่ประกอบกันเป็นภาพบนจอ" },
+        { word: "PROGRAM", hint: "ชุดคำสั่งที่เขียนขึ้นเพื่อสั่งงานคอมพิวเตอร์" },
+        { word: "NETWORK", hint: "เครือข่ายคอมพิวเตอร์ที่เชื่อมต่อถึงกันทั่วโลก" },
+        { word: "WEBSITE", hint: "หน้าเอกสารข้อมูลที่เปิดดูผ่านเว็บบราวเซอร์" },
+        { word: "STORAGE", hint: "แหล่งพื้นที่จัดเก็บข้อมูลถาวร เช่น ฮาร์ดดิสก์" },
+        { word: "MONITOR", hint: "จอภาพที่ใช้แสดงผลการทำงานของคอมพิวเตอร์" },
+        { word: "PRINTER", hint: "เครื่องพิมพ์ที่ใช้พิมพ์เอกสารออกมาบนกระดาษ" },
+        { word: "SCANNER", hint: "เครื่องสแกนที่เปลี่ยนเอกสารกระดาษให้เป็นไฟล์ภาพ" },
+        { word: "BUGGING", hint: "การหาข้อผิดพลาดในโปรแกรม (คำนาม)" },
+        { word: "HACKING", hint: "การเจาะเข้าสู่ระบบคอมพิวเตอร์โดยไม่ได้รับอนุญาต" },
+        { word: "COOKIES", hint: "ไฟล์ข้อมูลขนาดเล็กที่เว็บใช้จำข้อมูลผู้ใช้งาน" },
+        { word: "SOFTWARE", hint: "โปรแกรมหรือชุดคำสั่งที่จับต้องไม่ได้" },
+        { word: "HARDWARE", hint: "ชิ้นส่วนคอมพิวเตอร์ที่มองเห็นและจับต้องได้" },
+        { word: "INTERNET", hint: "เครือข่ายใยแมงมุมที่เชื่อมคอมพิวเตอร์ทั้งโลกไว้" },
+        { word: "DATABASE", hint: "ฐานข้อมูลที่จัดเก็บไว้อย่างเป็นระบบรวบรวมไว้" },
+        { word: "KEYBOARD", hint: "แผงแป้นอักขระที่ใช้พิมพ์ข้อความเข้าเครื่อง" },
+        { word: "COMPILER", hint: "ตัวแปลภาษาโปรแกรมระดับสูงให้เป็นภาษาเครื่อง" },
+        { word: "FIREWALL", hint: "ระบบกำแพงไฟป้องกันการบุกรุกทางเครือข่าย" },
+        { word: "SECURITY", hint: "ความปลอดภัยของข้อมูลและระบบคอมพิวเตอร์" },
+        { word: "ALGORITHM", hint: "ลำดับขั้นตอนในการแก้ปัญหาอย่างเป็นระบบ" },
+        { word: "COMPUTERS", hint: "เครื่องคำนวณอิเล็กทรอนิกส์อัจฉริยะ" }
+    ];
+
+    let currentLevel = 0; 
+    let inputs = [];
+    let levelSequence = []; 
+    const EXPIRE_TIME = 4 * 60 * 60 * 1000; 
+
+    // ระบบหัวใจ
+    const MAX_LIVES = 3;
+    let currentLives = MAX_LIVES;
+
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function checkGameSession() {
+        const lastSavedTime = localStorage.getItem('binary_game_time');
+        const now = new Date().getTime();
+        if (lastSavedTime) {
+            const timePassed = now - parseInt(lastSavedTime);
+            if (timePassed > EXPIRE_TIME) {
+                alert("⏱️ ไม่มีการเล่นเกิน 4 ชั่วโมงแล้ว! ระบบลบข้อมูลเก่าและสุ่มด่านใหม่ทั้งหมด");
+                resetGameData();
+                return;
+            }
+        }
+        updateSessionTime();
+    }
+
+    function updateSessionTime() {
+        localStorage.setItem('binary_game_time', new Date().getTime().toString());
+    }
+
+    function initGame() {
+        checkGameSession();
+        const savedSequence = localStorage.getItem('binary_game_sequence');
+        if (savedSequence) {
+            levelSequence = JSON.parse(savedSequence);
+        } else {
+            levelSequence = Array.from({length: levelsData.length}, (_, i) => i);
+            shuffleArray(levelSequence);
+            localStorage.setItem('binary_game_sequence', JSON.stringify(levelSequence));
+        }
+
+        const savedLevel = localStorage.getItem('binary_game_level');
+        if (savedLevel) {
+            currentLevel = parseInt(savedLevel);
+            if (currentLevel >= levelsData.length) currentLevel = 0;
+        }
+
+        renderLegend();
+        loadLevel(currentLevel);
+    }
+
+    function saveProgress() {
+        localStorage.setItem('binary_game_level', currentLevel.toString());
+        updateSessionTime();
+    }
+
+    function resetGameData() {
+        localStorage.removeItem('binary_game_level');
+        localStorage.removeItem('binary_game_time');
+        localStorage.removeItem('binary_game_sequence'); 
+        currentLevel = 0;
+        initGame(); 
+    }
+
+    function confirmResetGame() {
+        if (confirm("⚠️ น้องๆ แน่ใจไหมว่าจะเริ่มเล่นใหม่ตั้งแต่ด่านที่ 1?\n(คะแนนจะหายไป และระบบจะทำการสุ่มโจทย์ใหม่ทั้งหมด)")) {
+            resetGameData();
+        }
+    }
+
+    function updateLivesDisplay() {
+        const livesDisplay = document.getElementById('lives-display');
+        let hearts = '';
+        for(let i=0; i < currentLives; i++) { hearts += '❤️'; }
+        for(let i=currentLives; i < MAX_LIVES; i++) { hearts += '🖤'; }
+        livesDisplay.innerText = hearts;
+    }
+
+    function resetCurrentLevelInputs() {
+        // เมื่อหัวใจหมด ให้ล้างคำตอบที่ตอบไปแล้วในด่านนี้ทิ้งทั้งหมด
+        currentLives = MAX_LIVES;
+        updateLivesDisplay();
+        
+        inputs.forEach(input => {
+            input.value = '';
+            input.readOnly = false;
+            input.disabled = false;
+            input.classList.remove('correct', 'wrong', 'anim-shake', 'anim-pop');
+        });
+        
+        const actualWordIndex = levelSequence[currentLevel];
+        const targetWord = levelsData[actualWordIndex].word;
+        updateWordDisplay(targetWord);
+    }
+
+    function getBinaryPattern(char) {
+        const ascii = char.charCodeAt(0);
+        const binary = ascii.toString(2).padStart(8, '0');
+        return binary.split('').map(b => b === '0' ? 'pink' : 'white');
+    }
+
+    function createBlocksHTML(char) {
+        const pattern = getBinaryPattern(char);
+        let html = '<div class="blocks-container">';
+        pattern.forEach(color => {
+            html += `<div class="block ${color}"></div>`;
+        });
+        html += '</div>';
+        return html;
+    }
+
+    function renderLegend() {
+        const allLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('');
+        const legendArea = document.getElementById('legend-area');
+        legendArea.innerHTML = '';
+        allLetters.forEach(letter => {
+            legendArea.innerHTML += `
+                <div class="legend-item">
+                    <span class="letter-label">${letter}</span>
+                    ${createBlocksHTML(letter)}
+                </div>
+            `;
+        });
+    }
+
+    function loadLevel(levelIndex) {
+        document.getElementById('current-level-display').innerText = `ด่านที่ ${levelIndex + 1}/50`;
+        document.getElementById('score-display').innerText = `⭐ ${levelIndex} ดาว`;
+        
+        currentLives = MAX_LIVES;
+        updateLivesDisplay();
+
+        const actualWordIndex = levelSequence[levelIndex];
+        const targetWord = levelsData[actualWordIndex].word;
+        const targetHint = levelsData[actualWordIndex].hint;
+
+        document.getElementById('hint-text-display').innerText = `คำใบ้ความหมาย: ${targetHint}`;
+        document.getElementById('next-btn-area').style.display = 'none';
+
+        const puzzleArea = document.getElementById('puzzle-area');
+        puzzleArea.innerHTML = '';
+        inputs = [];
+
+        targetWord.split('').forEach((letter) => {
+            const card = document.createElement('div');
+            card.className = 'puzzle-card';
+            
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'puzzle-input';
+            input.maxLength = 1;
+            input.dataset.char = letter;
+            
+            input.setAttribute('inputmode', 'text');
+            input.setAttribute('autocomplete', 'off');
+            input.setAttribute('autocorrect', 'off');
+            input.setAttribute('autocapitalize', 'characters');
+            input.setAttribute('spellcheck', 'false');
+            
+            input.addEventListener('input', handleInput);
+            inputs.push(input);
+
+            card.innerHTML = createBlocksHTML(letter);
+            card.appendChild(input);
+            puzzleArea.appendChild(card);
+        });
+
+        updateWordDisplay(targetWord);
+    }
+
+    function handleInput(e) {
+        updateSessionTime();
+        
+        const input = e.target;
+        let val = input.value.slice(-1).toUpperCase(); 
+        input.value = val; 
+
+        const correctChar = input.dataset.char;
+        const actualWordIndex = levelSequence[currentLevel];
+        const targetWord = levelsData[actualWordIndex].word;
+
+        input.classList.remove('anim-shake', 'anim-pop');
+        void input.offsetWidth;
+
+        if (val === '') {
+            input.classList.remove('correct', 'wrong');
+        } else if (val === correctChar) {
+            // ตอบถูก
+            input.classList.remove('wrong');
+            input.classList.add('correct', 'anim-pop');
+            input.readOnly = true; 
+            
+            const currentIndex = inputs.indexOf(input);
+            if(currentIndex < inputs.length - 1) {
+                for(let i = currentIndex + 1; i < inputs.length; i++) {
+                    if(!inputs[i].readOnly) {
+                        inputs[i].focus();
+                        break;
+                    }
+                }
+            } else {
+                input.blur(); 
+            }
+        } else {
+            // ตอบผิด! ลงโทษการกดมั่ว
+            currentLives--;
+            updateLivesDisplay();
+
+            input.classList.remove('correct');
+            input.classList.add('wrong', 'anim-shake');
+            input.disabled = true; // แช่แข็งช่องนี้
+            
+            if(currentLives <= 0) {
+                // หัวใจหมด
+                setTimeout(() => {
+                    alert("⚠️ กดมั่วเกินไปแล้ว! ระบบขอหักคะแนนความตั้งใจ และลบคำตอบด่านนี้ใหม่ทั้งหมดนะ ลองดูรหัสดีๆ อีกครั้งครับ");
+                    resetCurrentLevelInputs();
+                }, 200);
+            } else {
+                // หัวใจยังเหลือ ปลดล็อกหลังผ่านไป 1.5 วินาที
+                setTimeout(() => {
+                    input.value = '';
+                    input.classList.remove('wrong', 'anim-shake');
+                    input.disabled = false;
+                    input.focus();
+                }, 1500);
+            }
+        }
+
+        updateWordDisplay(targetWord);
+    }
+
+    function updateWordDisplay(targetWord) {
+        let currentWord = [];
+        let allCorrect = true;
+
+        inputs.forEach(input => {
+            const val = input.value.toUpperCase();
+            if (val === input.dataset.char) {
+                currentWord.push(val);
+            } else {
+                currentWord.push('_');
+                allCorrect = false;
+            }
+        });
+
+        const finalWordDisplay = document.getElementById('final-word');
+        finalWordDisplay.innerText = currentWord.join(' ');
+
+        if (allCorrect) {
+            finalWordDisplay.innerText = targetWord;
+            finalWordDisplay.classList.add('win');
+            document.getElementById('next-btn-area').style.display = 'block';
+        } else {
+            finalWordDisplay.classList.remove('win');
+        }
+    }
+
+    function goToNextLevel() {
+        currentLevel++;
+        if (currentLevel >= levelsData.length) {
+            alert("🎉 โหดมาก! น้องๆ เก่งที่สุด เล่นชนะครบทั้งหมด 50 ด่านแล้วครับ! 🏆🌟\nระบบจะพากลับไปเริ่มด่าน 1 ใหม่พร้อมสุ่มโจทย์ใหม่นะ!");
+            resetGameData();
+            return;
+        }
+        saveProgress();
+        loadLevel(currentLevel);
+    }
+
+    window.onload = initGame;
+</script>
+
+</body>
+</html>
